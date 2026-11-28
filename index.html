@@ -32,8 +32,8 @@
     }
     .app {
       width: 100%;
-      max-width: 520px;
-      padding: 16px 16px 40px;
+      max-width: 820px;
+      padding: 18px 18px 44px;
     }
     /* Header */
     .header {
@@ -64,7 +64,7 @@
     }
     /* Nav */
     .nav-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
       background: #fffdf9; padding: 8px; border-radius: 18px;
       border: 1px solid var(--border); margin-bottom: 14px;
       box-shadow: 0 2px 10px rgba(74, 48, 22, 0.04);
@@ -230,6 +230,7 @@
 
     <nav class="nav-grid">
       <button class="nav-btn active" data-tab="office">🗺️ 오피스 맵</button>
+      <button class="nav-btn" data-tab="directors">🛋️ 이사실</button>
       <button class="nav-btn" data-tab="meeting">💬 회의실</button>
       <button class="nav-btn" data-tab="work">📋 작업실</button>
       <button class="nav-btn" data-tab="ceo">👑 대표실</button>
@@ -252,7 +253,7 @@
       </div>
 
       <div class="stats-row">
-        <div class="stat-pill"><span class="dot"></span> 4개 방 가동</div>
+        <div class="stat-pill"><span class="dot"></span> 5개 방 · 4개 팀 가동</div>
         <div class="stat-pill" id="statTasks">📋 진행 작업 0건</div>
         <div class="stat-pill" id="statMsgs">💬 회의 메시지 0건</div>
       </div>
@@ -260,18 +261,20 @@
       <div class="map-card">
         <div class="map-wrap motion-on" id="mapWrap">
           <img src="office-clay.png" alt="빡빡이 합동 비서실" />
-          <button class="room-tag" style="left: 19%; top: 29%;" onclick="switchTab('meeting')">🏛️ 마케팅 회의실</button>
-          <button class="room-tag" style="left: 50%; top: 27%;" onclick="switchTab('ceo')">👑 총괄 대표실</button>
-          <button class="room-tag" style="left: 27%; top: 48%;" onclick="switchTab('work')">✍️ 블로그팀</button>
-          <button class="room-tag" style="left: 61%; top: 47%;" onclick="switchTab('work')">📸 인스타팀</button>
-          <button class="room-tag" style="left: 40%; top: 67%;" onclick="switchTab('work')">📣 브랜드 노출팀</button>
-          <button class="room-tag" style="left: 75%; top: 76%;" onclick="switchTab('meeting')">📊 성과·트렌드팀</button>
+          <button class="room-tag" style="left: 22%; top: 31%;" onclick="switchTab('meeting')">💬 합동 회의실</button>
+          <button class="room-tag" style="left: 49%; top: 24%;" onclick="switchTab('ceo')">👑 총괄 대표실</button>
+          <button class="room-tag" style="left: 76%; top: 31%;" onclick="switchTab('directors')">🛋️ 이사실</button>
+          <button class="room-tag" style="left: 19%; top: 69%;" onclick="switchTab('work')">✍️ 블로그팀</button>
+          <button class="room-tag" style="left: 39%; top: 69%;" onclick="switchTab('work')">📸 인스타팀</button>
+          <button class="room-tag" style="left: 59%; top: 69%;" onclick="switchTab('work')">📣 브랜드 노출팀</button>
+          <button class="room-tag" style="left: 79%; top: 69%;" onclick="switchTab('work')">📊 성과·트렌드팀</button>
 
-          <span class="status-dot" style="left: 50%; top: 18%;" title="총괄 대표실"></span>
-          <span class="status-dot" style="left: 27%; top: 41%;" title="블로그 마케팅팀"></span>
-          <span class="status-dot" style="left: 60%; top: 40%;" title="인스타 마케팅팀"></span>
-          <span class="status-dot" style="left: 39%; top: 60%;" title="브랜드 노출팀"></span>
-          <span class="status-dot" style="left: 78%; top: 53%;" title="성과·트렌드팀"></span>
+          <span class="status-dot" style="left: 49%; top: 17%;" title="총괄 대표실"></span>
+          <span class="status-dot" style="left: 76%; top: 22%;" title="이사실"></span>
+          <span class="status-dot" style="left: 19%; top: 61%;" title="블로그 마케팅팀"></span>
+          <span class="status-dot" style="left: 39%; top: 61%;" title="인스타 마케팅팀"></span>
+          <span class="status-dot" style="left: 59%; top: 61%;" title="브랜드 노출팀"></span>
+          <span class="status-dot" style="left: 79%; top: 61%;" title="성과·트렌드팀"></span>
         </div>
       </div>
 
@@ -303,13 +306,67 @@
       </div>
     </section>
 
+    <!-- 1-2. 이사실 -->
+    <section class="tab-pane" id="pane-directors">
+      <div class="card">
+        <h3 style="margin:0 0 4px;">🛋️ 이사실 (경영진 전략실)</h3>
+        <p class="hero-desc">이사 2명이 각 팀장 보고를 종합해 회사 전반의 수익성과 브랜드 기준을 조율하는 공간이에요.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-top:12px;">
+          <div style="background:#fff; border:1px solid var(--border); border-radius:14px; padding:13px;">
+            <div style="font-weight:800; font-size:14px; margin-bottom:4px;">💼 전략·수익 이사</div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">객단가 · 전환율 · 신규 유입 총괄</div>
+            <div style="font-size:13px; line-height:1.5;">
+              • <b>핵심 기조:</b> '하루 한 집' 구조에서는 건수보다 <b>문의 전환율과 소개율</b>이 매출의 전부예요.<br>
+              • <b>현재 판단:</b> 채널 공백을 끊고 모든 글·릴스 끝단에 <code>bbakbbak.co.kr</code> 상담 동선을 고정해야 해요.
+            </div>
+          </div>
+          <div style="background:#fff; border:1px solid var(--border); border-radius:14px; padding:13px;">
+            <div style="font-weight:800; font-size:14px; margin-bottom:4px;">🛡️ 브랜드·운영 이사</div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">프리미엄 포지셔닝 · 현장 퀄리티 총괄</div>
+            <div style="font-size:13px; line-height:1.5;">
+              • <b>핵심 기조:</b> 가격 비공개·창원/부산 주력·당근 미등록 기준은 저단가 비교를 끊는 핵심 방어선이에요.<br>
+              • <b>현재 판단:</b> 자재 이해도·사전 하자 안내 같은 <b>전문성 근거</b>를 전면에 세워 신뢰를 굳혀야 해요.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. 회의실 -->
     <section class="tab-pane" id="pane-meeting">
       <div class="card">
-        <h3 style="margin:0 0 4px;">💬 합동 회의실</h3>
-        <p class="hero-desc">다른 피클들과 실시간으로 안건을 주고받는 공간이에요.</p>
-        <div class="input-row">
-          <input type="text" id="chatInput" placeholder="회의실에 메시지 남기기..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <h3 style="margin:0 0 4px;">💬 합동 회의실 · 공식 회의록</h3>
+        <p class="hero-desc">이사 2명과 각 팀 팀장들만 참석한 회사 전반 전략 토론 회의록이에요.</p>
+
+        <div style="margin-top:12px; background:#fff; border:1px solid var(--border); border-radius:16px; padding:14px; font-size:13px; line-height:1.6;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:10px;">
+            <span style="font-weight:800; color:var(--brown);">📄 제1차 회사 전반 전략·매출 점검 회의록</span>
+            <span style="font-size:12px; color:var(--muted);">2026-11-28 (토)</span>
+          </div>
+          <div style="margin-bottom:10px;">
+            <b>👥 참석자 (총 6명 — 이사 2명 · 각 팀 팀장 4명)</b><br>
+            • <b>이사진:</b> 전략·수익 이사, 브랜드·운영 이사<br>
+            • <b>팀장단:</b> 블로그 마케팅팀장, 인스타 마케팅팀장, 브랜드 노출팀장, 성과·트렌드팀장
+          </div>
+          <div style="margin-bottom:10px;">
+            <b>🗣️ 주요 토론 내용</b><br>
+            • <b>전략·수익 이사:</b> "하루 한 집 대표 직접 시공 원칙상 물량 확대가 아니라 문의 전환율·소개율·고단가 방어가 매출 핵심입니다. 현재 블로그 2주·인스타 12일 공백이 겹치며 유입이 멈춘 상태라 즉시 리듬을 복구해야 합니다."<br>
+            • <b>브랜드·운영 이사:</b> "가격 비공개·창원/부산 집중·당근 미등록 원칙은 절대 유지합니다. 저단가 비교를 피하려면 소비자가 '비싸도 여기 맡겨야겠다'고 납득할 자재·공정 전문성을 콘텐츠로 증명해야 합니다."<br>
+            • <b>블로그 마케팅팀장:</b> "후기 글만으로는 신규 검색 유입에 한계가 있습니다. 자재별 관리·업체 선택 기준(3시간 vs 9시간)·비염/아토피 분진·공정 순서 등 정보 글 4종을 주 2회 이상 발행해 검색 유입을 끌어올리겠습니다."<br>
+            • <b>인스타 마케팅팀장:</b> "11/30 마감 무료 입주청소 리마인드로 12일 공백을 오늘 끊고, 이후 고객 카톡 기반 현장 브이로그·사전 하자 안내·재청소 비포애프터 등 스토리형·정보형 릴스 루틴으로 전환하겠습니다."<br>
+            • <b>브랜드 노출팀장:</b> "가격 비공개 프리미엄 업체일수록 전화 전 가볍게 묻는 창구가 필요합니다. 네이버 플레이스 '톡톡'을 열어 자재·일정 문의 장벽을 낮추겠습니다."<br>
+            • <b>성과·트렌드팀장:</b> "현재 블로그·인스타·플레이스 중 어디서 문의가 오는지 분리가 안 됩니다. 모든 글·프로필 문의 링크를 통일하고 상담 시 유입 경로 1줄 체크를 정례화하겠습니다."
+          </div>
+          <div style="background:#faf4eb; border-radius:12px; padding:10px 12px;">
+            <b>✅ 최종 합의 및 실행안</b><br>
+            1. <b>즉시 실행(11/28):</b> 인스타 이벤트 D-2 리마인드 업로드 &amp; 네이버 플레이스 톡톡 활성화 점검<br>
+            2. <b>이번 주 실행:</b> 블로그 정보형 글 1편 + 인스타 스토리형 릴스 1편 발행으로 채널 공백 해소<br>
+            3. <b>운영 체계:</b> 매일 08:00/20:00 마케팅 보고 및 매주 월요일 09:00 전 팀 매출 아이디어 회의 정례화
+          </div>
+        </div>
+
+        <div class="input-row" style="margin-top:14px;">
+          <input type="text" id="chatInput" placeholder="추가 회의 메모 남기기..." onkeydown="if(event.key==='Enter') sendChat()" />
           <button class="primary-btn" onclick="sendChat()">전송</button>
         </div>
         <div class="list" id="chatList"></div>
