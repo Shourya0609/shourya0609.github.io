@@ -394,8 +394,8 @@
     // State
     let profile = JSON.parse(localStorage.getItem('office_profile') || '{"avatar":"🐯","name":"빡빡이 비서"}');
     let dbUrl = (localStorage.getItem('office_fb_url') || '').replace(/\/+$/, '');
-    let state = JSON.parse(localStorage.getItem('office_state') || '{"directive":"매일 아침 8시·저녁 8시 보고 웹사이트 반영 · 특이사항/급한 문제는 즉시 보고 (창원·부산 프리미엄 기준)","messages":[],"tasks":[]}');
-    if (!state.directive) state.directive = "매일 아침 8시·저녁 8시 보고 웹사이트 반영 · 특이사항/급한 문제는 즉시 보고 (창원·부산 프리미엄 기준)";
+    let state = JSON.parse(localStorage.getItem('office_state') || '{"directive":"매일 아침 8시·저녁 8시 보고 & 주 1회 전 팀 매출 아이디어 회의(대표팀장 보고) · 모든 내용 웹사이트 반영 · 특이사항 즉시 보고","messages":[],"tasks":[]}');
+    if (!state.directive) state.directive = "매일 아침 8시·저녁 8시 보고 & 주 1회 전 팀 매출 아이디어 회의(대표팀장 보고) · 모든 내용 웹사이트 반영 · 특이사항 즉시 보고";
     let pollTimer = null;
 
     function applyProfile() {
