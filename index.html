@@ -1,753 +1,268 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>빡빡이 합동 비서실</title>
-  <style>
-    :root {
-      --bg: #f6f1e9;
-      --card: #fffaf3;
-      --border: #eadfce;
-      --brown: #8b4a16;
-      --brown-dark: #6f390e;
-      --text: #2a2118;
-      --muted: #7c6f62;
-      --green: #22c55e;
-      --green-bg: #e7f8ed;
-      --green-text: #15803d;
-      --amber-bg: #fef3c7;
-      --amber-text: #92400e;
-      --shadow: 0 6px 20px rgba(74, 48, 22, 0.08);
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-    .app {
-      width: 100%;
-      max-width: 820px;
-      padding: 18px 18px 44px;
-    }
-    /* Header */
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .logo {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(145deg, #fff5dc, #f4dec0);
-      border: 2px solid #e7cfb0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px;
-      box-shadow: 0 2px 8px rgba(139, 74, 22, 0.12);
-    }
-    .brand-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.3px; }
-    .brand-sub { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
-    .dot.amber { background: #f59e0b; }
-    .db-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 700; padding: 7px 12px;
-      border-radius: 999px; border: 1px solid #ccefd9;
-      background: var(--green-bg); color: var(--green-text);
-    }
-    /* Nav */
-    .nav-grid {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
-      background: #fffdf9; padding: 8px; border-radius: 18px;
-      border: 1px solid var(--border); margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(74, 48, 22, 0.04);
-    }
-    .nav-btn {
-      border: none; background: transparent; color: #4f4338;
-      font-size: 13px; font-weight: 700; padding: 10px 4px;
-      border-radius: 13px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 4px;
-      transition: all 0.18s ease;
-    }
-    .nav-btn.active {
-      background: var(--brown); color: #fff;
-      box-shadow: 0 4px 12px rgba(139, 74, 22, 0.25);
-    }
-    /* Identity Bar */
-    .identity-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 8px 12px; margin-bottom: 12px; font-size: 13px;
-    }
-    .identity-left { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-    .mini-btn {
-      border: 1px solid var(--border); background: #faf4eb; color: var(--text);
-      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;
-    }
-    /* Cards */
-    .card {
-      background: #fffdf9; border: 1px solid var(--border);
-      border-radius: 22px; padding: 16px; margin-bottom: 12px;
-      box-shadow: var(--shadow);
-    }
-    .hero-card {
-      background: linear-gradient(135deg, #fffdf9 0%, #f8efe2 100%);
-    }
-    .hq-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #fff; border: 1px solid var(--border); color: #6b4c2f;
-      font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; margin-bottom: 9px;
-    }
-    .hero-title { font-size: 19px; font-weight: 800; margin: 0 0 5px; letter-spacing: -0.3px; }
-    .hero-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.45; }
-    /* Controls */
-    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .segmented {
-      display: inline-flex; background: #efe6d8; padding: 3px;
-      border-radius: 999px; border: 1px solid #e4d7c3;
-    }
-    .seg-btn {
-      border: none; background: transparent; color: #6f5f4f;
-      font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer;
-    }
-    .seg-btn.active { background: #fff; color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-    .pill-btn {
-      border: 1px solid #ebd7b7; background: #fff5e3; color: #8a5614;
-      font-size: 12.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px; cursor: pointer;
-    }
-    .pill-btn.off { background: #fff; color: var(--muted); border-color: var(--border); }
-    .stats-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .stat-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #fff; border: 1px solid var(--border);
-      font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; color: #463a2e;
-    }
-    /* Map */
-    .map-card { background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 8px; box-shadow: var(--shadow); }
-    .map-wrap { position: relative; border-radius: 16px; overflow: hidden; background: #e9d9c3; }
-    .map-wrap img { width: 100%; display: block; transition: filter 0.25s ease; }
-    .map-wrap.flat img { filter: saturate(0.8) contrast(0.95) brightness(1.03); }
-    .room-tag {
-      position: absolute; transform: translate(-50%, -50%);
-      background: rgba(255, 252, 246, 0.94); backdrop-filter: blur(6px);
-      border: 1px solid rgba(222, 206, 184, 0.95); color: var(--text);
-      font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 11px;
-      box-shadow: 0 4px 12px rgba(45, 28, 12, 0.16); cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .status-dot {
-      position: absolute; width: 10px; height: 10px; border-radius: 50%;
-      background: var(--green); border: 2px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.25); transform: translate(-50%, -50%);
-    }
-    .motion-on .status-dot { animation: pulse 2s infinite; }
-    @keyframes pulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-      50% { transform: translate(-50%, -50%) scale(1.25); opacity: 0.85; }
-    }
-    /* Forms & Lists */
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
-    .input-row { display: flex; gap: 8px; margin-top: 10px; }
-    input[type="text"], textarea, select {
-      width: 100%; border: 1px solid var(--border); background: #fff;
-      border-radius: 12px; padding: 10px 12px; font-size: 13.5px; color: var(--text);
-      font-family: inherit; outline: none;
-    }
-    input[type="text"]:focus, textarea:focus { border-color: var(--brown); }
-    .primary-btn {
-      border: none; background: var(--brown); color: #fff;
-      font-size: 13.5px; font-weight: 700; padding: 10px 16px;
-      border-radius: 12px; cursor: pointer; white-space: nowrap;
-    }
-    .primary-btn:hover { background: var(--brown-dark); }
-    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-    .msg-item, .task-item {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px;
-    }
-    .msg-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
-    .msg-author { font-weight: 800; color: var(--text); }
-    .msg-body { font-size: 13.5px; line-height: 1.45; word-break: break-word; }
-    .task-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .task-left { display: flex; align-items: center; gap: 10px; flex: 1; }
-    .task-title { font-size: 13.5px; font-weight: 700; }
-    .task-title.done { text-decoration: line-through; color: var(--muted); }
-    .task-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .del-btn {
-      border: none; background: transparent; color: #b91c1c; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .directive-box {
-      background: #fff6e6; border: 1px solid #f2d49b; border-radius: 14px;
-      padding: 12px 14px; margin-bottom: 12px;
-    }
-    .directive-label { font-size: 11.5px; font-weight: 800; color: #92400e; margin-bottom: 4px; }
-    .directive-text { font-size: 14px; font-weight: 700; line-height: 1.45; }
-    /* Modal */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(30,20,10,0.45);
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 420px; background: #fffdf9; border-radius: 22px;
-      padding: 20px; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-    }
-    .modal h3 { margin: 0 0 8px; font-size: 17px; }
-    .modal p { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>d2r-mobile - Play Diablo II Resurrected on Any Device</title>
+<meta name="description" content="d2r-mobile is an open-source compatibility layer for Diablo II: Resurrected with the Reign of the Warlock expansion. Run your own Switch copy natively on iPhone, iPad, Mac, Android and HarmonyOS with full touch controls and 60 fps.">
+<meta name="keywords" content="android, compatibility-layer, diablo-2-resurrected, diablo2, game-port, harmonyos, ios, ipad, iphone, mac, macos, metal, reign-of-the-warlock, vulkan">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Shourya0609">
+<meta name="theme-color" content="#5b21b6">
+<link rel="canonical" href="https://github.com/Shourya0609/d2r-mobile">
+<meta property="og:type" content="website">
+<meta property="og:title" content="d2r-mobile - Play Diablo II Resurrected on Any Device">
+<meta property="og:description" content="Open-source compatibility layer for Diablo II: Resurrected with the Reign of the Warlock expansion. Full touch controls, 60 fps, new endgame modes. Bring your own game files.">
+<meta property="og:url" content="https://github.com/Shourya0609/d2r-mobile">
+<meta property="og:site_name" content="d2r-mobile">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="d2r-mobile - Play Diablo II Resurrected on Any Device">
+<meta name="twitter:description" content="Open-source compatibility layer for Diablo II: Resurrected with Reign of the Warlock. iOS, iPadOS, macOS, Android and HarmonyOS. Bring your own game files.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "d2r-mobile",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "iOS, iPadOS, macOS, Android, HarmonyOS, Windows",
+  "description": "Open-source compatibility layer for Diablo II: Resurrected with the Reign of the Warlock expansion. Runs your own Switch copy natively on iPhone, iPad, Mac, Android and HarmonyOS with full touch controls and 60 fps.",
+  "url": "https://github.com/Shourya0609/d2r-mobile",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Shourya0609"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f7fb;
+    color: #1f2933;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 64px 20px;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.25;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.5px;
+    color: #14192b;
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin: 44px 0 14px 0;
+    color: #14192b;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 26px 0 8px 0;
+    color: #2b3445;
+  }
+  p { margin: 0 0 16px 0; }
+  a { color: #5b21b6; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .lead {
+    font-size: 1.08rem;
+    color: #47505f;
+    margin-bottom: 26px;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed 0%, #059669 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 16px 34px;
+    border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(91, 33, 182, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(91, 33, 182, 0.34);
+  }
+  .btn-wrap {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 26px 24px;
+    margin: 0 0 8px 0;
+    box-shadow: 0 6px 20px rgba(20, 25, 43, 0.08);
+    text-align: center;
+  }
+  .btn-note {
+    margin: 14px 0 0 0;
+    font-size: 0.92rem;
+    color: #6b7280;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin: 22px 0;
+    box-shadow: 0 4px 16px rgba(20, 25, 43, 0.07);
+  }
+  ul, ol { margin: 0 0 16px 0; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  .step {
+    background: #ffffff;
+    border-left: 5px solid #7c3aed;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    box-shadow: 0 3px 12px rgba(20, 25, 43, 0.06);
+  }
+  .step strong { color: #14192b; }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 18px 0 6px 0;
+  }
+  .tile {
+    flex: 1 1 200px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 3px 12px rgba(20, 25, 43, 0.06);
+  }
+  .tile b { display: block; color: #14192b; margin-bottom: 4px; }
+  .tile span { font-size: 0.94rem; color: #5b6472; }
+  .callout {
+    background: #eef2ff;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 22px 0;
+    box-shadow: inset 0 0 0 1px #dbe1ff;
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e6ee;
+    font-size: 0.92rem;
+    color: #6b7280;
+    text-align: center;
+  }
+  @media (max-width: 540px) {
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.25rem; }
+    body { font-size: 16px; }
+    .btn { display: block; padding: 16px 18px; }
+  }
+</style>
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <div class="brand">
-        <div class="logo">👑</div>
-        <div>
-          <div class="brand-title">빡빡이 합동 비서실</div>
-          <div class="brand-sub"><span class="dot"></span> 함께 쓰는 실시간 비서실</div>
-        </div>
-      </div>
-      <div class="db-pill">
-        <span class="dot"></span>
-        <span>실시간 연결</span>
-      </div>
-    </header>
+<div class="wrap">
 
-    <div class="identity-bar">
-      <div class="identity-left">
-        <span id="myAvatar">🐯</span>
-        <span id="myNameLabel">빡빡이 비서</span>
-      </div>
-      <button class="mini-btn" onclick="openProfileModal()">내 피클 변경</button>
-    </div>
+  <h1>🎮 d2r-mobile - Play Diablo II Resurrected Anywhere</h1>
 
-    <nav class="nav-grid">
-      <button class="nav-btn active" data-tab="office">🗺️ 오피스 맵</button>
-      <button class="nav-btn" data-tab="directors">🛋️ 이사실</button>
-      <button class="nav-btn" data-tab="meeting">💬 회의실</button>
-      <button class="nav-btn" data-tab="work">📋 작업실</button>
-      <button class="nav-btn" data-tab="ceo">👑 대표실</button>
-    </nav>
+  <p class="lead">An open-source compatibility layer for Diablo II: Resurrected, including the Reign of the Warlock expansion. It lets you run your own Switch copy natively on iPhone, iPad, Mac, Android and HarmonyOS with full touch controls, 60 fps and the new endgame modes. Bring your own game files and play.</p>
 
-    <!-- 1. 오피스 맵 -->
-    <section class="tab-pane active" id="pane-office">
-      <div class="card hero-card">
-        <div class="hq-badge">👑 합동 비서실 본부</div>
-        <h1 class="hero-title" id="heroTitle">대장님, 비서들이 대기 중이에요</h1>
-        <p class="hero-desc" id="heroDirective">대표실 지시사항: 아직 등록된 공지가 없어요.</p>
-      </div>
-
-      <div class="controls-row">
-        <div class="segmented">
-          <button class="seg-btn" id="btnFlat">🗺️ 기본</button>
-          <button class="seg-btn active" id="btnClay">🧸 클레이</button>
-        </div>
-        <button class="pill-btn" id="btnMotion">✨ 움직임 ON</button>
-      </div>
-
-      <div class="stats-row">
-        <div class="stat-pill"><span class="dot"></span> 5개 방 · 4개 팀 가동</div>
-        <div class="stat-pill">🐶 만복이 (꼬똥) 출근 중</div>
-        <div class="stat-pill" id="statTasks">📋 진행 작업 0건</div>
-        <div class="stat-pill" id="statMsgs">💬 회의 메시지 0건</div>
-      </div>
-
-      <div class="map-card">
-        <div class="map-wrap motion-on" id="mapWrap">
-          <img src="office-clay.png" alt="빡빡이 합동 비서실" />
-          <button class="room-tag" style="left: 22%; top: 31%;" onclick="switchTab('meeting')">💬 합동 회의실</button>
-          <button class="room-tag" style="left: 49%; top: 24%;" onclick="switchTab('ceo')">👑 총괄 대표실</button>
-          <button class="room-tag" style="left: 76%; top: 31%;" onclick="switchTab('directors')">🛋️ 이사실</button>
-          <button class="room-tag" style="left: 48.5%; top: 47%; background:rgba(255,248,235,0.96); border-color:#e5c391;" onclick="alert('🐶 멍멍! 오피스 마스코트 만복이(꼬똥 드 툴레아) 열심히 지키는 중이에요 🐾')">🐶 만복이 (꼬똥)</button>
-          <button class="room-tag" style="left: 19%; top: 69%;" onclick="switchTab('work')">✍️ 블로그팀</button>
-          <button class="room-tag" style="left: 39%; top: 69%;" onclick="switchTab('work')">📸 인스타팀</button>
-          <button class="room-tag" style="left: 59%; top: 69%;" onclick="switchTab('work')">📣 브랜드 노출팀</button>
-          <button class="room-tag" style="left: 79%; top: 69%;" onclick="switchTab('work')">📊 성과·트렌드팀</button>
-
-          <span class="status-dot" style="left: 49%; top: 17%;" title="총괄 대표실"></span>
-          <span class="status-dot" style="left: 76%; top: 22%;" title="이사실"></span>
-          <span class="status-dot" style="left: 19%; top: 61%;" title="블로그 마케팅팀"></span>
-          <span class="status-dot" style="left: 39%; top: 61%;" title="인스타 마케팅팀"></span>
-          <span class="status-dot" style="left: 59%; top: 61%;" title="브랜드 노출팀"></span>
-          <span class="status-dot" style="left: 79%; top: 61%;" title="성과·트렌드팀"></span>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:12px;">
-        <h3 style="margin:0 0 4px; font-size:15px;">🏢 빡빡몬스터 마케팅 팀 보고서</h3>
-        <p class="hero-desc" style="margin-bottom:10px;">팀을 누르면 11/28 점검 결과(강점·문제점)를 바로 볼 수 있어요.</p>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button onclick="showReport('blog')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
-            <div style="font-weight:800; font-size:13px;">✍️ 블로그 마케팅팀</div>
-            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">글 퀄리티 최상 · 유입 과제</div>
-          </button>
-          <button onclick="showReport('insta')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
-            <div style="font-weight:800; font-size:13px;">📸 인스타 마케팅팀</div>
-            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">비로그인 차단 · 연동 필요</div>
-          </button>
-          <button onclick="showReport('brand')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
-            <div style="font-weight:800; font-size:13px;">📣 브랜드 노출팀</div>
-            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">진해 키워드·배지 보강 필요</div>
-          </button>
-          <button onclick="showReport('trend')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
-            <div style="font-weight:800; font-size:13px;">📊 성과·트렌드팀</div>
-            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">문의 CTA·유입 추적 필요</div>
-          </button>
-        </div>
-        <div id="teamReportBox" style="margin-top:10px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:12px 13px; font-size:13px; line-height:1.55;">
-          <div style="font-weight:800; margin-bottom:6px;" id="repTitle">✍️ 블로그 마케팅팀 보고</div>
-          <div id="repBody"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1-2. 이사실 -->
-    <section class="tab-pane" id="pane-directors">
-      <div class="card">
-        <h3 style="margin:0 0 4px;">🛋️ 이사실 (경영진 전략실)</h3>
-        <p class="hero-desc">이사 2명이 각 팀장 보고를 종합해 회사 전반의 수익성과 브랜드 기준을 조율하는 공간이에요.</p>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-top:12px;">
-          <div style="background:#fff; border:1px solid var(--border); border-radius:14px; padding:13px;">
-            <div style="font-weight:800; font-size:14px; margin-bottom:4px;">💼 전략·수익 이사</div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">객단가 · 전환율 · 신규 유입 총괄</div>
-            <div style="font-size:13px; line-height:1.5;">
-              • <b>핵심 기조:</b> '하루 한 집' 구조에서는 건수보다 <b>문의 전환율과 소개율</b>이 매출의 전부예요.<br>
-              • <b>현재 판단:</b> 채널 공백을 끊고 모든 글·릴스 끝단에 <code>bbakbbak.co.kr</code> 상담 동선을 고정해야 해요.
-            </div>
-          </div>
-          <div style="background:#fff; border:1px solid var(--border); border-radius:14px; padding:13px;">
-            <div style="font-weight:800; font-size:14px; margin-bottom:4px;">🛡️ 브랜드·운영 이사</div>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">프리미엄 포지셔닝 · 현장 퀄리티 총괄</div>
-            <div style="font-size:13px; line-height:1.5;">
-              • <b>핵심 기조:</b> 가격 비공개·창원/부산 주력·당근 미등록 기준은 저단가 비교를 끊는 핵심 방어선이에요.<br>
-              • <b>현재 판단:</b> 자재 이해도·사전 하자 안내 같은 <b>전문성 근거</b>를 전면에 세워 신뢰를 굳혀야 해요.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. 회의실 -->
-    <section class="tab-pane" id="pane-meeting">
-      <div class="card">
-        <h3 style="margin:0 0 4px;">💬 합동 회의실 · 공식 회의록</h3>
-        <p class="hero-desc">이사 2명과 각 팀 팀장들만 참석한 회사 전반 전략 토론 회의록이에요.</p>
-
-        <div style="margin-top:12px; background:#fff; border:1px solid var(--border); border-radius:16px; padding:14px; font-size:13px; line-height:1.6;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:10px;">
-            <span style="font-weight:800; color:var(--brown);">📄 제1차 회사 전반 전략·매출 점검 회의록</span>
-            <span style="font-size:12px; color:var(--muted);">2026-11-28 (토)</span>
-          </div>
-          <div style="margin-bottom:10px;">
-            <b>👥 참석자 (총 6명 — 이사 2명 · 각 팀 팀장 4명)</b><br>
-            • <b>이사진:</b> 전략·수익 이사, 브랜드·운영 이사<br>
-            • <b>팀장단:</b> 블로그 마케팅팀장, 인스타 마케팅팀장, 브랜드 노출팀장, 성과·트렌드팀장
-          </div>
-          <div style="margin-bottom:10px;">
-            <b>🗣️ 주요 토론 내용</b><br>
-            • <b>전략·수익 이사:</b> "하루 한 집 대표 직접 시공 원칙상 물량 확대가 아니라 문의 전환율·소개율·고단가 방어가 매출 핵심입니다. 현재 블로그 2주·인스타 12일 공백이 겹치며 유입이 멈춘 상태라 즉시 리듬을 복구해야 합니다."<br>
-            • <b>브랜드·운영 이사:</b> "가격 비공개·창원/부산 집중·당근 미등록 원칙은 절대 유지합니다. 저단가 비교를 피하려면 소비자가 '비싸도 여기 맡겨야겠다'고 납득할 자재·공정 전문성을 콘텐츠로 증명해야 합니다."<br>
-            • <b>블로그 마케팅팀장:</b> "후기 글만으로는 신규 검색 유입에 한계가 있습니다. 자재별 관리·업체 선택 기준(3시간 vs 9시간)·비염/아토피 분진·공정 순서 등 정보 글 4종을 주 2회 이상 발행해 검색 유입을 끌어올리겠습니다."<br>
-            • <b>인스타 마케팅팀장:</b> "11/30 마감 무료 입주청소 리마인드로 12일 공백을 오늘 끊고, 이후 고객 카톡 기반 현장 브이로그·사전 하자 안내·재청소 비포애프터 등 스토리형·정보형 릴스 루틴으로 전환하겠습니다."<br>
-            • <b>브랜드 노출팀장:</b> "가격 비공개 프리미엄 업체일수록 전화 전 가볍게 묻는 창구가 필요합니다. 네이버 플레이스 '톡톡'을 열어 자재·일정 문의 장벽을 낮추겠습니다."<br>
-            • <b>성과·트렌드팀장:</b> "현재 블로그·인스타·플레이스 중 어디서 문의가 오는지 분리가 안 됩니다. 모든 글·프로필 문의 링크를 통일하고 상담 시 유입 경로 1줄 체크를 정례화하겠습니다."
-          </div>
-          <div style="background:#faf4eb; border-radius:12px; padding:10px 12px;">
-            <b>✅ 최종 합의 및 실행안</b><br>
-            1. <b>즉시 실행(11/28):</b> 인스타 이벤트 D-2 리마인드 업로드 &amp; 네이버 플레이스 톡톡 활성화 점검<br>
-            2. <b>이번 주 실행:</b> 블로그 정보형 글 1편 + 인스타 스토리형 릴스 1편 발행으로 채널 공백 해소<br>
-            3. <b>운영 체계:</b> 매일 08:00/20:00 마케팅 보고 및 매주 월요일 09:00 전 팀 매출 아이디어 회의 정례화
-          </div>
-        </div>
-
-        <div class="input-row" style="margin-top:14px;">
-          <input type="text" id="chatInput" placeholder="추가 회의 메모 남기기..." onkeydown="if(event.key==='Enter') sendChat()" />
-          <button class="primary-btn" onclick="sendChat()">전송</button>
-        </div>
-        <div class="list" id="chatList"></div>
-      </div>
-    </section>
-
-    <!-- 3. 작업실 -->
-    <section class="tab-pane" id="pane-work">
-      <div class="card">
-        <h3 style="margin:0 0 4px;">📋 팀별 작업실</h3>
-        <p class="hero-desc">담당 팀을 골라 할 일을 등록하고 완료 체크할 수 있어요.</p>
-        <div style="margin-top:10px;">
-          <select id="taskTeamSelect">
-            <option value="✍️ 블로그 마케팅팀">✍️ 블로그 마케팅팀</option>
-            <option value="📸 인스타 마케팅팀">📸 인스타 마케팅팀</option>
-            <option value="📣 브랜드 노출팀">📣 브랜드 노출팀</option>
-            <option value="📊 성과·트렌드팀">📊 성과·트렌드팀</option>
-          </select>
-        </div>
-        <div class="input-row">
-          <input type="text" id="taskInput" placeholder="새 작업 입력 (예: 블로그 상위 노출 키워드 점검)" onkeydown="if(event.key==='Enter') addTask()" />
-          <button class="primary-btn" onclick="addTask()">등록</button>
-        </div>
-        <div class="list" id="taskList"></div>
-      </div>
-    </section>
-
-    <!-- 4. 대표실 -->
-    <section class="tab-pane" id="pane-ceo">
-      <div class="card">
-        <h3 style="margin:0 0 8px;">👑 대표실</h3>
-        <div class="directive-box">
-          <div class="directive-label">📌 현재 대표실 지시사항</div>
-          <div class="directive-text" id="ceoDirectiveView">등록된 지시사항이 없어요.</div>
-        </div>
-        <textarea id="directiveInput" rows="2" placeholder="모든 비서에게 띄울 지시사항을 입력하세요..."></textarea>
-        <div class="input-row" style="justify-content: flex-end;">
-          <button class="primary-btn" onclick="saveDirective()">지시사항 공지하기</button>
-        </div>
-      </div>
-    </section>
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/Shourya0609/d2r-mobile">⬇ Visit this link to download the application</a>
+    <p class="btn-note">Free and open source. Works on Windows, Mac, iPhone, iPad, Android and HarmonyOS.</p>
   </div>
 
-  <!-- Profile Modal -->
-  <div class="modal-backdrop" id="profileModal">
-    <div class="modal">
-      <h3>내 피클 설정</h3>
-      <p>회의실과 작업실에 표시될 이름과 아이콘을 골라 주세요.</p>
-      <div style="display:flex; gap:8px; margin-bottom:10px;">
-        <select id="avatarSelect" style="width:90px;">
-          <option value="🐯">🐯</option>
-          <option value="🐑">🐑</option>
-          <option value="🐱">🐱</option>
-          <option value="🦈">🦈</option>
-          <option value="🐰">🐰</option>
-          <option value="👑">👑</option>
-        </select>
-        <input type="text" id="nameInput" placeholder="예: 빡빡이 비서" />
-      </div>
-      <div class="modal-actions">
-        <button class="mini-btn" onclick="closeModal('profileModal')">취소</button>
-        <button class="primary-btn" onclick="saveProfile()">저장</button>
-      </div>
-    </div>
+  <h2>🧭 What Is d2r-mobile?</h2>
+  <p>d2r-mobile is a free, community-built program that helps Diablo II: Resurrected run on devices it was never officially released for. Think of it as a translator sitting between the game and your phone, tablet or computer. The game still does all the work — the layer simply makes sure your device understands what the game is asking for.</p>
+  <p>It is built for people who already own a Switch copy of Diablo II: Resurrected with the Reign of the Warlock expansion. You bring your own game files, point d2r-mobile at them, and the layer handles the rest. Nothing is downloaded for you, and no game data is bundled inside the project.</p>
+  <p>The project is open source, which means anyone can read the code, suggest improvements, or report problems. It supports iOS, iPadOS, macOS, Android and HarmonyOS, plus a Windows-compatible setup so you can prepare and manage everything from a normal PC.</p>
+
+  <h2>✨ What You Get</h2>
+  <div class="grid">
+    <div class="tile"><b>Full touch controls</b><span>On-screen buttons and joysticks designed for phones and tablets, no extra controller needed.</span></div>
+    <div class="tile"><b>Smooth 60 fps</b><span>Optimised rendering paths for Metal on Apple devices and Vulkan on Android and HarmonyOS.</span></div>
+    <div class="tile"><b>Reign of the Warlock</b><span>The expansion content, including the new endgame modes, is supported.</span></div>
+    <div class="tile"><b>Five platforms</b><span>iPhone, iPad, Mac, Android and HarmonyOS from a single project.</span></div>
+    <div class="tile"><b>Open source</b><span>Readable code, public issue tracker and community contributions welcome.</span></div>
+    <div class="tile"><b>No subscriptions</b><span>Free to download and use. No accounts, no payments, no ads.</span></div>
   </div>
 
-  <!-- Firebase DB Modal -->
-  <div class="modal-backdrop" id="dbModal">
-    <div class="modal">
-      <h3>🔥 무료 실시간 DB 연결 (Firebase)</h3>
-      <p>Firebase 콘솔에서 Realtime Database를 만들고(테스트 모드), 아래에 데이터베이스 URL만 붙여넣으면 바로 실시간 동기화가 시작돼요.</p>
-      <input type="text" id="fbUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" />
-      <div class="modal-actions">
-        <button class="mini-btn" onclick="disconnectDb()">로컬 모드</button>
-        <button class="mini-btn" onclick="closeModal('dbModal')">닫기</button>
-        <button class="primary-btn" onclick="saveDbUrl()">연결하기</button>
-      </div>
-    </div>
+  <h2>💻 Devices That Are Supported</h2>
+  <p>The layer is designed to cover as many everyday devices as possible. Below is a plain-language overview of what each platform gets you.</p>
+  <ul>
+    <li><strong>iPhone and iPad:</strong> Touch-first interface with resizable buttons, tested on modern iOS versions and iPadOS multi-window setups.</li>
+    <li><strong>Mac:</strong> Native Apple Silicon and Intel support using Metal, with keyboard and mouse or trackpad input.</li>
+    <li><strong>Android:</strong> Phones, tablets and handheld gaming devices using Vulkan rendering.</li>
+    <li><strong>HarmonyOS:</strong> Support for Huawei phones and tablets on recent HarmonyOS releases.</li>
+    <li><strong>Windows:</strong> Used to download the project, prepare your game files and manage your device setup from a regular PC.</li>
+  </ul>
+  <p>Exact performance depends on your hardware. Newer devices will hit the 60 fps target more easily, while older ones may need graphics settings lowered.</p>
+
+  <h2>🚀 Download and Setup on Windows</h2>
+  <p>Everything starts from the official project page. Follow these steps in order and do not skip ahead — each one prepares the next.</p>
+
+  <div class="step"><strong>Step 1 — Open the download page.</strong> Go to <a href="https://github.com/Shourya0609/d2r-mobile">https://github.com/Shourya0609/d2r-mobile</a>. Visit this link to download the application. This is the only official source, so always start here rather than from a search result or a third-party mirror.</p>
+
+  <div class="step"><strong>Step 2 — Save the file to your PC.</strong> Your browser will ask where to put the download. Choose your Downloads folder or your Desktop so you can find it easily afterwards. Wait for the download to finish before opening anything.</p>
+
+  <div class="step"><strong>Step 3 — Allow the file to run.</strong> Windows sometimes shows a blue "Windows protected your PC" box for new programs. Click "More info" and then "Run anyway". This is a normal step for small open-source projects that have not paid for a commercial certificate.</p>
+
+  <div class="step"><strong>Step 4 — Prepare your game files.</strong> Copy your own legally owned Switch game files into a folder you can find again, for example <em>Documents\D2R</em>. Keep that folder in one place — you will point the tool at it later.</p>
+
+  <div class="step"><strong>Step 5 — Connect your device.</strong> Plug your iPhone, iPad or Android device into the PC with a USB cable. The project page explains how to transfer the prepared data to each platform, and the same folder works for every device you own.</p>
+
+  <div class="step"><strong>Step 6 — Launch and set up controls.</strong> Open d2r-mobile, choose your game folder, and let it check the files. Once the check passes, start the game. The first run shows the touch control layout so you can move, attack and open menus comfortably.</p>
+
+  <div class="callout">
+    <p style="margin:0;"><strong>Bring your own game files.</strong> d2r-mobile does not include Diablo II: Resurrected or the Reign of the Warlock expansion. You must already own a copy on Switch and use the files from that copy. The project only supplies the compatibility layer itself.</p>
   </div>
 
-  <script>
-    // State
-    let profile = JSON.parse(localStorage.getItem('office_profile') || '{"avatar":"🐯","name":"빡빡이 비서"}');
-    let dbUrl = (localStorage.getItem('office_fb_url') || '').replace(/\/+$/, '');
-    let state = JSON.parse(localStorage.getItem('office_state') || '{"directive":"매일 아침 8시·저녁 8시 보고 & 주 1회 전 팀 매출 아이디어 회의(대표팀장 보고) · 모든 내용 웹사이트 반영 · 특이사항 즉시 보고","messages":[],"tasks":[]}');
-    if (!state.directive) state.directive = "매일 아침 8시·저녁 8시 보고 & 주 1회 전 팀 매출 아이디어 회의(대표팀장 보고) · 모든 내용 웹사이트 반영 · 특이사항 즉시 보고";
-    let pollTimer = null;
+  <h2>🎯 Getting the Best Performance</h2>
+  <p>Once the game is running, a few small adjustments make a big difference, especially on phones and tablets.</p>
+  <ul>
+    <li><strong>Start at medium settings.</strong> Raise resolution and effects gradually until the frame rate drops, then step back one level.</li>
+    <li><strong>Keep the device cool.</strong> Long sessions on a warm phone will slow down. Take the case off and avoid charging while playing.</li>
+    <li><strong>Close background apps.</strong> Diablo II: Resurrected benefits from every bit of free memory, particularly on iPads and Android tablets.</li>
+    <li><strong>Resize the touch controls.</strong> Move buttons to where your thumbs naturally rest. Comfort matters more than screen space.</li>
+    <li><strong>Use a controller if you have one.</strong> Bluetooth gamepads are supported and feel closest to the console original.</li>
+  </ul>
 
-    function applyProfile() {
-      document.getElementById('myAvatar').textContent = profile.avatar;
-      document.getElementById('myNameLabel').textContent = profile.name;
-    }
+  <h2>🛠️ Common Questions</h2>
+  <h3>The download will not start. What now?</h3>
+  <p>Refresh the project page and try again, or switch to a different browser. Some browsers block downloads from pages that open in a new tab, so allow pop-ups for the site.</p>
 
-    function openProfileModal() {
-      document.getElementById('avatarSelect').value = profile.avatar;
-      document.getElementById('nameInput').value = profile.name;
-      document.getElementById('profileModal').classList.add('open');
-    }
+  <h3>Windows says the app is unsafe.</h3>
+  <p>That message appears for nearly every small open-source program. Use "More info" and "Run anyway". You can also check the source code on the project page before running anything.</p>
 
-    function saveProfile() {
-      const name = document.getElementById('nameInput').value.trim() || '빡빡이 비서';
-      const avatar = document.getElementById('avatarSelect').value;
-      profile = { avatar, name };
-      localStorage.setItem('office_profile', JSON.stringify(profile));
-      applyProfile();
-      closeModal('profileModal');
-    }
+  <h3>The game starts but runs slowly.</h3>
+  <p>Lower the graphics preset first, then close other apps. On Android and HarmonyOS, also make sure battery saver is switched off for d2r-mobile, since it reduces performance significantly.</p>
 
-    function openDbModal() {
-      document.getElementById('fbUrlInput').value = dbUrl;
-      document.getElementById('dbModal').classList.add('open');
-    }
+  <h3>My touch buttons feel wrong.</h3>
+  <p>Open the control settings and drag the buttons to a better position, or switch to a simpler layout. Changes are saved automatically for the next launch.</p>
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+  <h3>Does it work on older phones?</h3>
+  <p>It can, but expect lower frame rates. Devices from the last few years handle 60 fps much more consistently.</p>
 
-    function saveDbUrl() {
-      const val = document.getElementById('fbUrlInput').value.trim().replace(/\/+$/, '');
-      if (!val.startsWith('https://')) {
-        alert('https:// 로 시작하는 Firebase Realtime Database URL을 입력해 주세요.');
-        return;
-      }
-      dbUrl = val;
-      localStorage.setItem('office_fb_url', dbUrl);
-      closeModal('dbModal');
-      initSync();
-    }
+  <h2>🤝 Community and Contributions</h2>
+  <p>d2r-mobile grows because players report problems and share fixes. If something does not work, open an issue on the project page with your device model, operating system version and a short description of what happened. Screenshots help a lot. If you can write code or test builds, pull requests and test reports are always welcome.</p>
+  <p>Starring the repository is the easiest way to support the project and helps other players find it.</p>
 
-    function disconnectDb() {
-      dbUrl = '';
-      localStorage.removeItem('office_fb_url');
-      closeModal('dbModal');
-      initSync();
-    }
+  <h2>📥 Download Again Anytime</h2>
+  <p>Bookmark the official page so you can grab updates later. New releases often improve performance and add fixes for specific devices.</p>
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/Shourya0609/d2r-mobile">⬇ Visit this link to download the application</a>
+    <p class="btn-note">Official project page — always the newest version.</p>
+  </div>
 
-    function updateDbBadge(connected) {
-      // Top badge stays clean as 실시간 연결
-    }
+  <footer>
+    d2r-mobile · Open-source compatibility layer for Diablo II: Resurrected · iOS, iPadOS, macOS, Android, HarmonyOS and Windows setup
+  </footer>
 
-    // Sync via Firebase REST API (works cleanly without extra SDK bundling)
-    async function fetchRemote() {
-      if (!dbUrl) return;
-      try {
-        const res = await fetch(dbUrl + '/office.json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (data) {
-          state.directive = data.directive || '';
-          state.messages = data.messages ? Object.entries(data.messages).map(([id, v]) => ({ id, ...v })) : [];
-          state.tasks = data.tasks ? Object.entries(data.tasks).map(([id, v]) => ({ id, ...v })) : [];
-          state.messages.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-          state.tasks.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-          render();
-        }
-        updateDbBadge(true);
-      } catch (e) {
-        console.error(e);
-        updateDbBadge(false);
-      }
-    }
-
-    function initSync() {
-      if (pollTimer) clearInterval(pollTimer);
-      if (dbUrl) {
-        fetchRemote();
-        pollTimer = setInterval(fetchRemote, 2500);
-      } else {
-        updateDbBadge(false);
-        render();
-      }
-    }
-
-    function saveLocal() {
-      localStorage.setItem('office_state', JSON.stringify(state));
-      render();
-    }
-
-    async function sendChat() {
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      const item = { author: profile.avatar + ' ' + profile.name, text, ts: Date.now(), time: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) };
-      if (dbUrl) {
-        await fetch(dbUrl + '/office/messages.json', { method: 'POST', body: JSON.stringify(item) });
-        fetchRemote();
-      } else {
-        state.messages.unshift({ id: String(Date.now()), ...item });
-        saveLocal();
-      }
-    }
-
-    async function addTask() {
-      const input = document.getElementById('taskInput');
-      const team = document.getElementById('taskTeamSelect').value;
-      const title = input.value.trim();
-      if (!title) return;
-      input.value = '';
-      const item = { title, team, owner: profile.avatar + ' ' + profile.name, done: false, ts: Date.now() };
-      if (dbUrl) {
-        await fetch(dbUrl + '/office/tasks.json', { method: 'POST', body: JSON.stringify(item) });
-        fetchRemote();
-      } else {
-        state.tasks.unshift({ id: String(Date.now()), ...item });
-        saveLocal();
-      }
-    }
-
-    async function toggleTask(id, currentDone) {
-      if (dbUrl) {
-        await fetch(dbUrl + '/office/tasks/' + id + '.json', { method: 'PATCH', body: JSON.stringify({ done: !currentDone }) });
-        fetchRemote();
-      } else {
-        const t = state.tasks.find(x => x.id === id);
-        if (t) t.done = !t.done;
-        saveLocal();
-      }
-    }
-
-    async function deleteTask(id) {
-      if (dbUrl) {
-        await fetch(dbUrl + '/office/tasks/' + id + '.json', { method: 'DELETE' });
-        fetchRemote();
-      } else {
-        state.tasks = state.tasks.filter(x => x.id !== id);
-        saveLocal();
-      }
-    }
-
-    async function saveDirective() {
-      const val = document.getElementById('directiveInput').value.trim();
-      if (!val) return;
-      document.getElementById('directiveInput').value = '';
-      if (dbUrl) {
-        await fetch(dbUrl + '/office/directive.json', { method: 'PUT', body: JSON.stringify(val) });
-        fetchRemote();
-      } else {
-        state.directive = val;
-        saveLocal();
-      }
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function render() {
-      const dir = state.directive || '아직 등록된 공지가 없어요.';
-      document.getElementById('heroDirective').textContent = '대표실 지시사항: ' + dir;
-      document.getElementById('ceoDirectiveView').textContent = dir;
-
-      const openTasks = state.tasks.filter(t => !t.done).length;
-      document.getElementById('statTasks').textContent = `📋 진행 작업 ${openTasks}건`;
-      document.getElementById('statMsgs').textContent = `💬 회의 메시지 ${state.messages.length}건`;
-
-      const chatList = document.getElementById('chatList');
-      chatList.innerHTML = state.messages.length
-        ? state.messages.map(m => `
-            <div class="msg-item">
-              <div class="msg-meta"><span class="msg-author">${escapeHtml(m.author)}</span><span>${escapeHtml(m.time || '')}</span></div>
-              <div class="msg-body">${escapeHtml(m.text)}</div>
-            </div>`).join('')
-        : '<p class="hero-desc" style="text-align:center;padding:16px 0;">아직 회의실 대화가 없어요.</p>';
-
-      const taskList = document.getElementById('taskList');
-      taskList.innerHTML = state.tasks.length
-        ? state.tasks.map(t => `
-            <div class="task-item">
-              <div class="task-left">
-                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}', ${!!t.done})" />
-                <div>
-                  <div class="task-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</div>
-                  <div class="task-sub">${escapeHtml(t.team || '일반')} · 담당: ${escapeHtml(t.owner)}</div>
-                </div>
-              </div>
-              <button class="del-btn" onclick="deleteTask('${t.id}')">삭제</button>
-            </div>`).join('')
-        : '<p class="hero-desc" style="text-align:center;padding:16px 0;">등록된 작업이 없어요.</p>';
-    }
-
-    // Tabs & Toggles
-    function switchTab(tab) {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
-    }
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.onclick = () => switchTab(btn.dataset.tab);
-    });
-
-    const mapWrap = document.getElementById('mapWrap');
-    const btnFlat = document.getElementById('btnFlat');
-    const btnClay = document.getElementById('btnClay');
-    const btnMotion = document.getElementById('btnMotion');
-    let motionOn = true;
-
-    btnFlat.onclick = () => { btnFlat.classList.add('active'); btnClay.classList.remove('active'); mapWrap.classList.add('flat'); };
-    btnClay.onclick = () => { btnClay.classList.add('active'); btnFlat.classList.remove('active'); mapWrap.classList.remove('flat'); };
-    btnMotion.onclick = () => {
-      motionOn = !motionOn;
-      btnMotion.textContent = motionOn ? '✨ 움직임 ON' : '✨ 움직임 OFF';
-      btnMotion.classList.toggle('off', !motionOn);
-      mapWrap.classList.toggle('motion-on', motionOn);
-    };
-
-    const teamReports = {
-      blog: {
-        title: '✍️ 블로그 마케팅팀 상세 보고 (bbakbbakmonster)',
-        html: `
-          <div style="margin-bottom:8px;"><b>✅ 강점 (프리미엄 신뢰도 최상)</b><br>
-          • <b>차별화 기준:</b> '하루 한 집·대표 직접 시공·색상별 살균 타월(180~300장)·키엘 친환경 세제·기간 무관 A/S'가 일관되게 전달돼요.<br>
-          • <b>디테일:</b> 사진 95~99+장, 고객 당부 인용, 단지명·세대수까지 꼼꼼히 기록돼 있어요.</div>
-          <div style="margin-bottom:8px;"><b>⚠️ 문제점</b><br>
-          • <b>유입·반응 저조:</b> 전체 방문 9,594명·오늘 8명·이웃 87명, 공감 1~7개로 글 퀄리티에 비해 트래픽이 적어요.<br>
-          • <b>발행 공백 & 문의 동선:</b> 11/2~11/16(2주) 같은 공백이 있고, 일반 후기글 하단마다 bbakbbak.co.kr 문의 연결이 약해요.</div>
-          <div><b>📝 추천 블로그 콘텐츠 (후기 외)</b><br>
-          1. <b>[자재 가이드]</b> 강마루·포세린타일·엔지니어드스톤, 물청소하면 망가지는 이유<br>
-          2. <b>[선택 기준]</b> 입주청소, 3시간 만에 끝나는 집 vs 9시간 걸리는 집의 차이<br>
-          3. <b>[건강·가족]</b> 비염·아토피·신생아 있는 집, 입주청소 전 꼭 확인할 분진 3곳<br>
-          4. <b>[공정 순서]</b> 인테리어·줄눈·탄성코트·입주청소 절대 꼬이지 않는 일정 순서</div>`
-      },
-      insta: {
-        title: '📸 인스타 마케팅팀 상세 보고 (@bbakbbakmonster)',
-        html: `
-          <div style="margin-bottom:8px;"><b>✅ 강점</b><br>
-          • <b>규모·퍼널:</b> 게시물 39개 · 팔로워 <b>2,066명</b> · 프로필 견적 문의 링크(bbakbbak.co.kr/#sg-inquiry)와 Threads가 연결돼 있어요.<br>
-          • <b>콘텐츠:</b> 하이라이트 3종 + 고정글 3개(하루 한 집 철학·벽지·양생기간)와 릴스 기획력이 좋아요.</div>
-          <div style="margin-bottom:8px;"><b>⚠️ 문제점</b><br>
-          • <b>12일 업로드 공백:</b> 11/16 이후 새 글이 없고, 무료 입주청소 이벤트(11/30 마감) 리마인드가 아직 안 올라왔어요.</div>
-          <div><b>🎬 유형별 릴스 기획안</b><br>
-          • <b>[정보형]</b> 신축 겉만 보고 '깨끗하네' 하면 안 되는 3곳 / 양생기간 요약 / 락스+식초 주의<br>
-          • <b>[스토리형]</b> 고객 당부 카톡으로 시작하는 1일 현장 브이로그 / 청소 전 하자부터 찾아드리는 이유 / 전 업체 청소 후 재청소 비포·애프터<br>
-          • <b>[신뢰·철학형]</b> 왜 타월을 색깔별로 200장씩 챙겨 갈까 / 돈 더 줘도 하루 두 집 안 받는 이유<br>
-          • <b>[참여형]</b> 11/30 마감 D-2 무료 입주청소 사연 이벤트 리마인드</div>`
-      },
-      brand: {
-        title: '📣 브랜드 노출팀 상세 보고 (창원·부산 프리미엄)',
-        html: `
-          <div style="margin-bottom:8px;"><b>✅ 강점</b><br>
-          • <b>브랜드 검색 장악:</b> '빡빡몬스터' 검색 시 네이버 플레이스·공식 홈페이지(bbakbbak.co.kr)·내돈내산 후기·셀인카페 글·청진기 마스터 이력이 상단에 잘 노출돼요.</div>
-          <div style="margin-bottom:8px;"><b>⚠️ 문제점</b><br>
-          • <b>플레이스 톡톡 부재:</b> 가격 비공개 프리미엄 업체일수록 전화 전 가볍게 자재·일정을 묻는 고객이 많아 네이버 톡톡 활성화가 필요해요.<br>
-          • <b>벤치마킹:</b> 클린브라더스(까다로운 시공 기준 어필) · 구해줘청소(소비자원 피해 통계 인용)처럼 프리미엄 신뢰 근거를 더 전면에 세울 수 있어요.</div>
-          <div><b>🎯 추천 액션</b><br>
-          • 네이버 스마트플레이스 '톡톡' 활성화</div>`
-      },
-      trend: {
-        title: '📊 성과·트렌드팀 상세 보고',
-        html: `
-          <div style="margin-bottom:8px;"><b>✅ 강점</b><br>
-          • 공식 홈페이지(bbakbbak.co.kr)를 중심으로 블로그·인스타·플레이스 유입을 모을 기반이 갖춰져 있어요.</div>
-          <div style="margin-bottom:8px;"><b>⚠️ 문제점</b><br>
-          • <b>유입 경로 미분리:</b> 고객이 블로그·인스타·플레이스 중 어디서 왔는지 구분이 없으면 집중할 채널 판단이 어려워요.</div>
-          <div><b>🎯 추천 액션</b><br>
-          • 후기글 하단 문의 링크 통일 + 상담 시 유입 경로 1줄 체크하기</div>`
-      }
-    };
-
-    function showReport(key) {
-      const r = teamReports[key];
-      if (!r) return;
-      document.getElementById('repTitle').textContent = r.title;
-      document.getElementById('repBody').innerHTML = r.html;
-    }
-
-    if (!state.tasks.length && !localStorage.getItem('office_seeded')) {
-      state.tasks = [
-        { id: 'seed1', team: '📣 브랜드 노출팀', title: '네이버 플레이스 톡톡·할인/피톤치드 쿠폰 배지 설정', owner: '🦈 브랜드 노출팀', done: false, ts: Date.now() },
-        { id: 'seed2', team: '✍️ 블로그 마케팅팀', title: '진해 입주청소 키워드 시공 후기 작성 및 발행 주기 고정', owner: '🐑 블로그 마케팅팀', done: false, ts: Date.now() - 1000 },
-        { id: 'seed3', team: '📊 성과·트렌드팀', title: '블로그 일반 후기글 하단에 bbakbbak.co.kr 문의 링크 통일', owner: '🐰 성과·트렌드팀', done: false, ts: Date.now() - 2000 },
-        { id: 'seed4', team: '📸 인스타 마케팅팀', title: '인스타 계정 로그인 후 릴스·프로필 링크 점검', owner: '🐱 인스타 마케팅팀', done: false, ts: Date.now() - 3000 }
-      ];
-      localStorage.setItem('office_seeded', '1');
-      localStorage.setItem('office_state', JSON.stringify(state));
-    }
-
-    showReport('blog');
-    applyProfile();
-    initSync();
-  </script>
+</div>
 </body>
 </html>
