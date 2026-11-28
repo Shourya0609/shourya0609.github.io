@@ -260,16 +260,40 @@
       <div class="map-card">
         <div class="map-wrap motion-on" id="mapWrap">
           <img src="office-clay.png" alt="빡빡이 합동 비서실" />
-          <button class="room-tag" style="left: 19%; top: 29%;" onclick="switchTab('meeting')">🏛️ 회의실</button>
-          <button class="room-tag" style="left: 50%; top: 27%;" onclick="switchTab('ceo')">👑 대표실</button>
-          <button class="room-tag" style="left: 44%; top: 53%;" onclick="switchTab('work')">📋 작업실</button>
-          <button class="room-tag" style="left: 74%; top: 76%;" onclick="switchTab('meeting')">☕ 라운지</button>
+          <button class="room-tag" style="left: 19%; top: 29%;" onclick="switchTab('meeting')">🏛️ 마케팅 회의실</button>
+          <button class="room-tag" style="left: 50%; top: 27%;" onclick="switchTab('ceo')">👑 총괄 대표실</button>
+          <button class="room-tag" style="left: 27%; top: 48%;" onclick="switchTab('work')">✍️ 블로그팀</button>
+          <button class="room-tag" style="left: 61%; top: 47%;" onclick="switchTab('work')">📸 인스타팀</button>
+          <button class="room-tag" style="left: 40%; top: 67%;" onclick="switchTab('work')">📣 브랜드 노출팀</button>
+          <button class="room-tag" style="left: 75%; top: 76%;" onclick="switchTab('meeting')">📊 성과·트렌드팀</button>
 
-          <span class="status-dot" style="left: 50%; top: 18%;" title="대표실"></span>
-          <span class="status-dot" style="left: 27%; top: 43%;" title="작업실 1"></span>
-          <span class="status-dot" style="left: 60%; top: 41%;" title="작업실 2"></span>
-          <span class="status-dot" style="left: 39%; top: 61%;" title="작업실 3"></span>
-          <span class="status-dot" style="left: 78%; top: 53%;" title="라운지"></span>
+          <span class="status-dot" style="left: 50%; top: 18%;" title="총괄 대표실"></span>
+          <span class="status-dot" style="left: 27%; top: 41%;" title="블로그 마케팅팀"></span>
+          <span class="status-dot" style="left: 60%; top: 40%;" title="인스타 마케팅팀"></span>
+          <span class="status-dot" style="left: 39%; top: 60%;" title="브랜드 노출팀"></span>
+          <span class="status-dot" style="left: 78%; top: 53%;" title="성과·트렌드팀"></span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <h3 style="margin:0 0 10px; font-size:15px;">🏢 마케팅·노출 전담 팀 현황</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div style="background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+            <div style="font-weight:800; font-size:13px;">✍️ 블로그 마케팅팀</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">🐑 블로그·검색 노출 점검</div>
+          </div>
+          <div style="background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+            <div style="font-weight:800; font-size:13px;">📸 인스타 마케팅팀</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">🐱 릴스·피드·반응 체크</div>
+          </div>
+          <div style="background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+            <div style="font-weight:800; font-size:13px;">📣 브랜드 노출팀</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">🦈 검색량·언급량 모니터링</div>
+          </div>
+          <div style="background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+            <div style="font-weight:800; font-size:13px;">📊 성과·트렌드팀</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">🐰 리포트·다음 액션 정리</div>
+          </div>
         </div>
       </div>
     </section>
@@ -290,10 +314,18 @@
     <!-- 3. 작업실 -->
     <section class="tab-pane" id="pane-work">
       <div class="card">
-        <h3 style="margin:0 0 4px;">📋 합동 작업실</h3>
-        <p class="hero-desc">각 피클이 맡은 일을 등록하고 완료 체크할 수 있어요.</p>
+        <h3 style="margin:0 0 4px;">📋 팀별 작업실</h3>
+        <p class="hero-desc">담당 팀을 골라 할 일을 등록하고 완료 체크할 수 있어요.</p>
+        <div style="margin-top:10px;">
+          <select id="taskTeamSelect">
+            <option value="✍️ 블로그 마케팅팀">✍️ 블로그 마케팅팀</option>
+            <option value="📸 인스타 마케팅팀">📸 인스타 마케팅팀</option>
+            <option value="📣 브랜드 노출팀">📣 브랜드 노출팀</option>
+            <option value="📊 성과·트렌드팀">📊 성과·트렌드팀</option>
+          </select>
+        </div>
         <div class="input-row">
-          <input type="text" id="taskInput" placeholder="새 작업 입력 (예: 금요일 식당 예약)" onkeydown="if(event.key==='Enter') addTask()" />
+          <input type="text" id="taskInput" placeholder="새 작업 입력 (예: 블로그 상위 노출 키워드 점검)" onkeydown="if(event.key==='Enter') addTask()" />
           <button class="primary-btn" onclick="addTask()">등록</button>
         </div>
         <div class="list" id="taskList"></div>
@@ -467,10 +499,11 @@
 
     async function addTask() {
       const input = document.getElementById('taskInput');
+      const team = document.getElementById('taskTeamSelect').value;
       const title = input.value.trim();
       if (!title) return;
       input.value = '';
-      const item = { title, owner: profile.avatar + ' ' + profile.name, done: false, ts: Date.now() };
+      const item = { title, team, owner: profile.avatar + ' ' + profile.name, done: false, ts: Date.now() };
       if (dbUrl) {
         await fetch(dbUrl + '/office/tasks.json', { method: 'POST', body: JSON.stringify(item) });
         fetchRemote();
@@ -544,7 +577,7 @@
                 <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}', ${!!t.done})" />
                 <div>
                   <div class="task-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</div>
-                  <div class="task-sub">담당: ${escapeHtml(t.owner)}</div>
+                  <div class="task-sub">${escapeHtml(t.team || '일반')} · 담당: ${escapeHtml(t.owner)}</div>
                 </div>
               </div>
               <button class="del-btn" onclick="deleteTask('${t.id}')">삭제</button>
