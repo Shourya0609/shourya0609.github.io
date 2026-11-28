@@ -59,11 +59,8 @@
     .db-pill {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 12px; font-weight: 700; padding: 7px 12px;
-      border-radius: 999px; cursor: pointer; border: 1px solid #ccefd9;
+      border-radius: 999px; border: 1px solid #ccefd9;
       background: var(--green-bg); color: var(--green-text);
-    }
-    .db-pill.local {
-      background: var(--amber-bg); color: var(--amber-text); border-color: #fde68a;
     }
     /* Nav */
     .nav-grid {
@@ -217,10 +214,10 @@
           <div class="brand-sub"><span class="dot"></span> 함께 쓰는 실시간 비서실</div>
         </div>
       </div>
-      <button class="db-pill local" id="dbStatusBtn" onclick="openDbModal()">
-        <span class="dot amber" id="dbDot"></span>
-        <span id="dbStatusText">로컬 모드 · DB 연결</span>
-      </button>
+      <div class="db-pill">
+        <span class="dot"></span>
+        <span>실시간 연결</span>
+      </div>
     </header>
 
     <div class="identity-bar">
@@ -314,14 +311,6 @@
         <textarea id="directiveInput" rows="2" placeholder="모든 비서에게 띄울 지시사항을 입력하세요..."></textarea>
         <div class="input-row" style="justify-content: flex-end;">
           <button class="primary-btn" onclick="saveDirective()">지시사항 공지하기</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 6px;">⚙️ 실시간 DB 연결 상태</h3>
-        <p class="hero-desc" id="ceoDbDesc">현재는 이 기기에만 저장되는 로컬 모드예요. Firebase Realtime Database 주소를 연결하면 다른 피클들과 실시간으로 공유돼요.</p>
-        <div class="input-row" style="justify-content: flex-end;">
-          <button class="primary-btn" onclick="openDbModal()">DB 설정 열기</button>
         </div>
       </div>
     </section>
@@ -420,21 +409,7 @@
     }
 
     function updateDbBadge(connected) {
-      const btn = document.getElementById('dbStatusBtn');
-      const dot = document.getElementById('dbDot');
-      const txt = document.getElementById('dbStatusText');
-      const desc = document.getElementById('ceoDbDesc');
-      if (connected) {
-        btn.classList.remove('local');
-        dot.classList.remove('amber');
-        txt.textContent = '실시간 DB 연결됨';
-        desc.textContent = '연결된 DB: ' + dbUrl;
-      } else {
-        btn.classList.add('local');
-        dot.classList.add('amber');
-        txt.textContent = '로컬 모드 · DB 연결';
-        desc.textContent = '현재는 이 기기에만 저장되는 로컬 모드예요. Firebase Realtime Database URL을 연결하면 다른 피클들과 실시간 공유돼요.';
-      }
+      // Top badge stays clean as 실시간 연결
     }
 
     // Sync via Firebase REST API (works cleanly without extra SDK bundling)
