@@ -276,24 +276,29 @@
       </div>
 
       <div class="card" style="margin-top:12px;">
-        <h3 style="margin:0 0 10px; font-size:15px;">🏢 마케팅·노출 전담 팀 현황</h3>
+        <h3 style="margin:0 0 4px; font-size:15px;">🏢 빡빡몬스터 마케팅 팀 보고서</h3>
+        <p class="hero-desc" style="margin-bottom:10px;">팀을 누르면 11/28 점검 결과(강점·문제점)를 바로 볼 수 있어요.</p>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div style="background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+          <button onclick="showReport('blog')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
             <div style="font-weight:800; font-size:13px;">✍️ 블로그 마케팅팀</div>
-            <div style="font-size:12px; color:var(--muted); margin-top:3px;">🐑 블로그·검색 노출 점검</div>
-          </div>
-          <div style="background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">글 퀄리티 최상 · 유입 과제</div>
+          </button>
+          <button onclick="showReport('insta')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
             <div style="font-weight:800; font-size:13px;">📸 인스타 마케팅팀</div>
-            <div style="font-size:12px; color:var(--muted); margin-top:3px;">🐱 릴스·피드·반응 체크</div>
-          </div>
-          <div style="background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">비로그인 차단 · 연동 필요</div>
+          </button>
+          <button onclick="showReport('brand')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
             <div style="font-weight:800; font-size:13px;">📣 브랜드 노출팀</div>
-            <div style="font-size:12px; color:var(--muted); margin-top:3px;">🦈 검색량·언급량 모니터링</div>
-          </div>
-          <div style="background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">진해 키워드·배지 보강 필요</div>
+          </button>
+          <button onclick="showReport('trend')" style="text-align:left; cursor:pointer; background:#faf4eb; border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
             <div style="font-weight:800; font-size:13px;">📊 성과·트렌드팀</div>
-            <div style="font-size:12px; color:var(--muted); margin-top:3px;">🐰 리포트·다음 액션 정리</div>
-          </div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">문의 CTA·유입 추적 필요</div>
+          </button>
+        </div>
+        <div id="teamReportBox" style="margin-top:10px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:12px 13px; font-size:13px; line-height:1.55;">
+          <div style="font-weight:800; margin-bottom:6px;" id="repTitle">✍️ 블로그 마케팅팀 보고</div>
+          <div id="repBody"></div>
         </div>
       </div>
     </section>
@@ -609,6 +614,44 @@
       mapWrap.classList.toggle('motion-on', motionOn);
     };
 
+    const teamReports = {
+      blog: {
+        title: '✍️ 블로그 마케팅팀 보고 (bbakbbakmonster)',
+        html: '<div><b>강점:</b> 하루 한 집·대표 직접 시공·색상별 타월·키엘 세제 등 차별점이 선명하고, 글마다 사진 95~99+장, 단지명·세대수까지 꼼꼼해 신뢰도가 매우 높아요.</div><div style="margin-top:6px;"><b>문제점:</b> ① 전체 방문 9,594명·오늘 8명·이웃 87명, 공감 1~7개로 유입/반응이 적어요. ② 11/2~11/16처럼 발행 공백이 생겨요. ③ 본사 지역인 \'진해 입주청소\' 키워드 글 비중이 적어요.</div>'
+      },
+      insta: {
+        title: '📸 인스타 마케팅팀 보고 (@bbakbbakmonster)',
+        html: '<div><b>현황:</b> 비로그인 상태에서는 열람이 차단돼 게시물 수·릴스·최근 업로드 주기를 확인할 수 없었어요.</div><div style="margin-top:6px;"><b>문제점:</b> 네이버 검색에서 인스타 링크가 고객 후기 1건 외엔 거의 노출되지 않아요. 계정 연결 후 릴스·프로필 링크(bbakbbak.co.kr) 점검이 필요해요.</div>'
+      },
+      brand: {
+        title: '📣 브랜드 노출팀 보고 (빡빡몬스터)',
+        html: '<div><b>강점:</b> \'빡빡몬스터\' 검색 시 플레이스·공식 홈페이지(bbakbbak.co.kr)·고객 내돈내산 후기·셀인카페 글·청진기 마스터 이력이 상단에 잘 나와요.</div><div style="margin-top:6px;"><b>문제점:</b> ① \'진해 입주청소\' 검색 시 플레이스 6위, 블로그 1페이지 미노출. ② 경쟁업체에 있는 네이버 톡톡·쿠폰 배지가 비어 있어요. ③ 하단에 타 \'몬스터\' 검색어가 섞여 나와요.</div>'
+      },
+      trend: {
+        title: '📊 성과·트렌드팀 보고',
+        html: '<div><b>강점:</b> 공식 홈페이지(bbakbbak.co.kr)가 열려 있어 유입을 견적 문의로 모을 기반이 갖춰져 있어요.</div><div style="margin-top:6px;"><b>문제점:</b> 공지글 위주로만 홈페이지 링크가 있어 일반 후기글 하단 문의 연결(CTA)과 채널별 유입 구분 기준을 잡아야 해요.</div>'
+      }
+    };
+
+    function showReport(key) {
+      const r = teamReports[key];
+      if (!r) return;
+      document.getElementById('repTitle').textContent = r.title;
+      document.getElementById('repBody').innerHTML = r.html;
+    }
+
+    if (!state.tasks.length && !localStorage.getItem('office_seeded')) {
+      state.tasks = [
+        { id: 'seed1', team: '📣 브랜드 노출팀', title: '네이버 플레이스 톡톡·할인/피톤치드 쿠폰 배지 설정', owner: '🦈 브랜드 노출팀', done: false, ts: Date.now() },
+        { id: 'seed2', team: '✍️ 블로그 마케팅팀', title: '진해 입주청소 키워드 시공 후기 작성 및 발행 주기 고정', owner: '🐑 블로그 마케팅팀', done: false, ts: Date.now() - 1000 },
+        { id: 'seed3', team: '📊 성과·트렌드팀', title: '블로그 일반 후기글 하단에 bbakbbak.co.kr 문의 링크 통일', owner: '🐰 성과·트렌드팀', done: false, ts: Date.now() - 2000 },
+        { id: 'seed4', team: '📸 인스타 마케팅팀', title: '인스타 계정 로그인 후 릴스·프로필 링크 점검', owner: '🐱 인스타 마케팅팀', done: false, ts: Date.now() - 3000 }
+      ];
+      localStorage.setItem('office_seeded', '1');
+      localStorage.setItem('office_state', JSON.stringify(state));
+    }
+
+    showReport('blog');
     applyProfile();
     initSync();
   </script>
